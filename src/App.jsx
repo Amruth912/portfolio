@@ -7,15 +7,56 @@ import {
 } from "react-icons/fa";
 import { FaBars, FaTimes } from "react-icons/fa";
 import profile from "./assets/profile.jpg";
-import { TypeAnimation } from 'react-type-animation'
-import Particles from "react-tsparticles";
-import AnimatedCursor from "react-animated-cursor";
-import { loadFull } from "tsparticles";
 import { useState, useEffect } from "react";
 export default function Portfolio() {
   
   const [menuOpen, setMenuOpen] = useState(false);
 const [activeSection, setActiveSection] = useState("home");
+const [cursorPosition, setCursorPosition] = useState({
+  x: 0,
+  y: 0,
+});
+
+const [hovering, setHovering] = useState(false);
+
+useEffect(() => {
+
+  const moveCursor = (e) => {
+
+    setCursorPosition({
+      x: e.clientX,
+      y: e.clientY,
+    });
+
+  };
+
+  window.addEventListener("mousemove", moveCursor);
+
+  const hoverElements = document.querySelectorAll("a, button");
+
+  hoverElements.forEach((el) => {
+
+    el.addEventListener("mouseenter", () => setHovering(true));
+
+    el.addEventListener("mouseleave", () => setHovering(false));
+
+  });
+
+  return () => {
+
+    window.removeEventListener("mousemove", moveCursor);
+
+    hoverElements.forEach((el) => {
+
+      el.removeEventListener("mouseenter", () => setHovering(true));
+
+      el.removeEventListener("mouseleave", () => setHovering(false));
+
+    });
+
+  };
+
+}, []);
 
 useEffect(() => {
 
@@ -50,24 +91,26 @@ useEffect(() => {
   return () => window.removeEventListener("scroll", handleScroll);
 
 }, []);
-  const particlesInit = async (main) => {
-  await loadFull(main);
-};
+ 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden relative">
-      <AnimatedCursor
-  innerSize={10}
-  outerSize={35}
-  color="59,130,246"
-  outerAlpha={0.3}
-  innerScale={0.7}
-  outerScale={2}
-  clickables={[
-    'a',
-    'button',
-    '.link'
-  ]}
-/>
+      <>
+  <div
+    className={`custom-cursor ${hovering ? "cursor-hover" : ""}`}
+    style={{
+      left: `${cursorPosition.x}px`,
+      top: `${cursorPosition.y}px`,
+    }}
+  ></div>
+
+  <div
+    className="cursor-dot"
+    style={{
+      left: `${cursorPosition.x}px`,
+      top: `${cursorPosition.y}px`,
+    }}
+  ></div>
+</>
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
 
   <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-blue-500/10 blur-[120px] rounded-full animate-pulse"></div>
@@ -75,44 +118,6 @@ useEffect(() => {
   <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/10 blur-[120px] rounded-full animate-pulse"></div>
 
 </div>
-      <Particles
-  id="tsparticles"
-  init={particlesInit}
-  options={{
-    background: {
-      color: {
-        value: "transparent",
-      },
-    },
-    fpsLimit: 60,
-    particles: {
-      color: {
-        value: "#ffffff",
-      },
-      links: {
-        color: "#3b82f6",
-        distance: 150,
-        enable: true,
-        opacity: 0.3,
-        width: 1,
-      },
-      move: {
-        enable: true,
-        speed: 1,
-      },
-      number: {
-        value: 50,
-      },
-      opacity: {
-        value: 0.3,
-      },
-      size: {
-        value: { min: 1, max: 3 },
-      },
-    },
-  }}
-  className="absolute inset-0 -z-10"
-/>
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 w-full bg-black/40 backdrop-blur-lg border-b border-gray-800 z-50">
@@ -243,22 +248,9 @@ useEffect(() => {
   Amruth M R
 </h1>
 
-        <TypeAnimation
-  sequence={[
-    'Java Full Stack Developer',
-    2000,
-    'Web Developer',
-    2000,
-    'Frontend Developer',
-    2000,
-    'Java Programmer',
-    2000,
-  ]}
-  wrapper="span"
-  speed={50}
-  repeat={Infinity}
-  className="text-2xl md:text-3xl text-blue-400 font-semibold mb-6"
-/>
+  <h2 className="text-2xl md:text-3xl text-blue-400 font-semibold mb-6">
+  Java Full Stack Developer
+</h2>
         <p className="max-w-4xl text-gray-400 text-lg leading-10 px-4">
           Motivated Computer Science Engineering student with strong interest in
           Java Full Stack Web Development and modern web technologies.
